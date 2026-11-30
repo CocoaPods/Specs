@@ -1,0 +1,92 @@
+{
+  "name": "tronlink-iOS-core",
+  "version": "2.0.2",
+  "summary": "tronlink-iOS-core is repo of TronLink",
+  "module_name": "TLCore",
+  "homepage": "https://github.com/TronLink/tronlink-iOS-core",
+  "license": {
+    "type": "Apache",
+    "file": "LICENSE"
+  },
+  "authors": "tronlinkdev",
+  "source": {
+    "git": "https://github.com/TronLink/tronlink-iOS-core.git",
+    "tag": "2.0.2"
+  },
+  "platforms": {
+    "ios": "15.1"
+  },
+  "swift_versions": "4.2",
+  "frameworks": "Security",
+  "public_header_files": [
+    "tronlink-iOS-core/Classes/ABI/ObjectiveC/*.h",
+    "tronlink-iOS-core/Classes/gRPC/**/*.h"
+  ],
+  "source_files": [
+    "tronlink-iOS-core/Classes/ABI/ObjectiveC/*.h",
+    "tronlink-iOS-core/Classes/gRPC/**/*.h",
+    "tronlink-iOS-core/Classes/**/*.swift",
+    "tronlink-iOS-core/Classes/{ABI/ObjectiveC,gRPC}/**/*.m"
+  ],
+  "preserve_paths": [
+    "tronlink-iOS-core/Classes/ABI/TrezorCrypto/Internal/module.modulemap",
+    "tronlink-iOS-core/Classes/ABI/TrezorCrypto/trezor-crypto/*.table",
+    "tronlink-iOS-core/Classes/ABI/TrezorCrypto/trezor-crypto/LICENSE",
+    "ThirdPartyLicenses/*"
+  ],
+  "module_map": "tronlink-iOS-core/TLCore.modulemap",
+  "pod_target_xcconfig": {
+    "HEADER_SEARCH_PATHS": "$(inherited) \"$(PODS_TARGET_SRCROOT)/tronlink-iOS-core/Classes/ABI/TrezorCrypto/trezor-crypto\" \"$(PODS_TARGET_SRCROOT)/tronlink-iOS-core/Classes/ABI/TrezorCrypto/trezor-crypto/aes\" \"$(PODS_TARGET_SRCROOT)/tronlink-iOS-core/Classes/ABI/TrezorCrypto/trezor-crypto/chacha20poly1305\" \"$(PODS_TARGET_SRCROOT)/tronlink-iOS-core/Classes/ABI/TrezorCrypto/trezor-crypto/ed25519-donna\"",
+    "SWIFT_INCLUDE_PATHS": "$(inherited) \"$(PODS_TARGET_SRCROOT)/tronlink-iOS-core/Classes/ABI/TrezorCrypto/Internal\"",
+    "TLCORE_TREZOR_VISIBILITY": "hidden",
+    "OTHER_CFLAGS": "$(inherited) -O3",
+    "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Owholemodule"
+  },
+  "dependencies": {
+    "gRPC": [
+      "1.84.1"
+    ],
+    "Protobuf": [
+      "5.36.2"
+    ],
+    "gRPC-Core": [
+      "1.84.1"
+    ],
+    "gRPC-ProtoRPC": [
+      "1.84.1"
+    ],
+    "gRPC-RxLibrary": [
+      "1.84.1"
+    ],
+    "FMDB": [
+      "2.7.12"
+    ],
+    "BigInt": [
+      "5.2.0"
+    ],
+    "CryptoSwift": [
+      "1.10.0"
+    ]
+  },
+  "requires_arc": [
+    "tronlink-iOS-core/Classes/gRPC/**/*.pbrpc.m",
+    "tronlink-iOS-core/Classes/ABI/ObjectiveC/EthereumCrypto.m"
+  ],
+  "subspecs": [
+    {
+      "name": "Trezor",
+      "source_files": [
+        "tronlink-iOS-core/Classes/TLCore-umbrella.h",
+        "tronlink-iOS-core/Classes/ABI/TrezorCrypto/**/*.{h,c,m}"
+      ],
+      "public_header_files": "tronlink-iOS-core/Classes/TLCore-umbrella.h",
+      "project_header_files": "tronlink-iOS-core/Classes/ABI/TrezorCrypto/**/*.h",
+      "preserve_paths": [
+        "tronlink-iOS-core/Classes/ABI/ObjectiveC/TLMnemonicWordlist.h",
+        "tronlink-iOS-core/Classes/ABI/TrezorCrypto/trezor-crypto/*.table"
+      ],
+      "compiler_flags": "-fvisibility=$(TLCORE_TREZOR_VISIBILITY)"
+    }
+  ],
+  "swift_version": "4.2"
+}
