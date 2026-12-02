@@ -1,0 +1,77 @@
+{
+  "name": "YWXSignSDK",
+  "version": "4.2.2",
+  "summary": "医网信当前维护线 iOS 签名 SDK 预发布",
+  "homepage": "https://doc.51trust.com",
+  "authors": {
+    "51Trust": "szyx@bjca.org.cn"
+  },
+  "platforms": {
+    "ios": "13.0"
+  },
+  "source": {
+    "http": "https://github.com/yiwangxin/YWXSignSDK-Specs/releases/download/ios-4.2.2/YWXSignSDK-4.2.2.zip",
+    "sha256": "3a97777427c115b3cff61b3610c55146740cef426c8c6ad55cf71bffc0603237"
+  },
+  "license": {
+    "type": "Commercial",
+    "file": "LICENSE"
+  },
+  "default_subspecs": "Core",
+  "frameworks": [
+    "Foundation",
+    "Security",
+    "UIKit",
+    "CoreTelephony",
+    "AVFoundation",
+    "LocalAuthentication",
+    "CoreBluetooth",
+    "Photos",
+    "SystemConfiguration"
+  ],
+  "libraries": [
+    "c++",
+    "z",
+    "resolv"
+  ],
+  "swift_versions": "5.0",
+  "user_target_xcconfig": {
+    "LIBRARY_SEARCH_PATHS": "$(inherited) $(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)",
+    "ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES": "YES",
+    "OTHER_LDFLAGS": "$(inherited) -ObjC",
+    "OTHER_LDFLAGS[sdk=iphoneos*]": "$(inherited) -framework UniTrust -framework ShecaSecKitService -framework CAFeatureKit -lscsk",
+    "FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]": "$(inherited) \"${PODS_ROOT}/YWXSignSDK/Core/Vendor/UniTrust-6.2.2\" \"${PODS_ROOT}/YWXSignSDK/Core/Vendor/UniTrust-6.2.2/SSKS\" \"${PODS_ROOT}/YWXSignSDK/Core/Vendor/UniTrust-6.2.2/BASE\"",
+    "LIBRARY_SEARCH_PATHS[sdk=iphoneos*]": "$(inherited) \"${PODS_ROOT}/YWXSignSDK/Core/Vendor/UniTrust-6.2.2/SSKS/libscsk\""
+  },
+  "subspecs": [
+    {
+      "name": "YWXSignFoundation",
+      "vendored_frameworks": "Support/Required/YWXSignFoundation.xcframework"
+    },
+    {
+      "name": "Core",
+      "preserve_paths": "Core/Vendor/**",
+      "vendored_frameworks": "Core/YWXSignSDK.xcframework",
+      "resources": "Core/YWXSignSDK.bundle",
+      "dependencies": {
+        "YWXSignSDK/YWXSignFoundation": [
+
+        ]
+      }
+    },
+    {
+      "name": "YWXBjcaSignSDK",
+      "vendored_frameworks": "Support/Optional/YWXBjcaSignSDK/YWXBjcaSignSDK.xcframework",
+      "resources": [
+        "Support/Optional/YWXBjcaSignSDK/keyBoard.bundle",
+        "Support/Optional/YWXBjcaSignSDK/Signet-SDK-Bundle.bundle"
+      ],
+      "dependencies": {
+        "YWXSignSDK/Core": [
+
+        ]
+      }
+    }
+  ],
+  "swift_version": "5.0"
+}
